@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Driven Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Light / Dark Toggle (Mouse Event) -->
+<div id="themeToggle">🌙 Hover for Dark Mode</div>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <ul>
+    <li data-target="hero">Hero</li>
+    <li data-target="about">About</li>
+    <li data-target="projects">Projects</li>
+    <li data-target="video">Video</li>
+    <li data-target="skills">Skills</li>
+    <li data-target="contact">Contact</li>
+  </ul>
+</nav>
+
+<!-- Hamburger Button -->
+<button id="menuBtn">☰</button>
+
+<!-- Hero Section -->
+<section id="hero" class="parallax">
+  <h1>My Portfolio</h1>
+  <p>Event-Driven Interactive Website</p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>This website demonstrates event-driven programming concepts.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project-card">Project 1</div>
+  <div class="project-card">Project 2</div>
+  <div class="project-card">Project 3</div>
+</section>
+
+<section id="video">
+  <h2>Featured Video</h2>
+  <video id="featuredVideo" muted>
+    <source src="https://youtube.com/shorts/smfN8Hgtadc?si=LxYsSFeIky7X_hx1" type="video/mp4">
+  </video>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p>HTML, CSS, JavaScript, Event-Driven Programming</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: eyabalansag@email.com</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

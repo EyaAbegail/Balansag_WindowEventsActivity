@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+  background: white;
+  color: black;
+}
+
+section {
+  min-height: 100vh;
+  padding: 60px;
+}
+
+/* Hero */
+#hero {
+  background: url("https://4kwallpapers.com/images/wallpapers/lilo-stitch-2025-3840x2160-20079.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.parallax {
+  background-attachment: fixed;
+}
+
+/* Sidebar */
+#sidebar {
+  position: fixed;
+  left: -250px;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: #111;
+  color: white;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 999;
+}
+
+#sidebar.active {
+  left: 0;
+}
+
+#sidebar li {
+  list-style: none;
+  padding: 15px;
+  cursor: pointer;
+}
+
+#sidebar li:hover {
+  background: #333;
+}
+
+/* Menu Button */
+#menuBtn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 24px;
+  z-index: 1000;
+}
+
+/* Projects */
+.project-card {
+  background: #eee;
+  padding: 30px;
+  margin: 15px 0;
+  transition: transform 0.3s;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+/* Video */
+video {
+  width: 80%;
+  display: block;
+  margin: auto;
+  cursor: pointer;
+}
+
+/* Theme Toggle */
+#themeToggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 10px 15px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  z-index: 1000;
+}
+
+/* Dark Mode */
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+body.dark section {
+  background: #121212;
+}
+
+body.dark .project-card {
+  background: #1e1e1e;
+  color: white;
+}
