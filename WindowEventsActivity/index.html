@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Window Quest Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay">
+    <div class="loading-mario">🍄</div>
+    <div class="loading-title">WINDOW QUEST<br>ADVENTURE</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar-fill"></div>
+    </div>
+    <div class="loading-sub">LOADING YOUR QUEST…</div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div id="progress-bar"></div>
+  <div id="progress-coins"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-title">📊 HUD</div>
+    <div class="hud-row"><span class="hud-label">W:</span><span class="hud-val" id="hud-w">—</span></div>
+    <div class="hud-row"><span class="hud-label">H:</span><span class="hud-val" id="hud-h">—</span></div>
+    <div class="hud-row"><span class="hud-label">SCORE:</span><span class="hud-val hud-score" id="hud-score">0</span></div>
+    <div class="hud-row"><span class="hud-label">LEVEL:</span><span class="hud-val" id="hud-level">1</span></div>
+    <div class="device-badge badge-desktop" id="device-badge">🖥 DESKTOP</div>
+  </div>
+
+  <!-- BOSS BANNER -->
+  <div id="boss-banner">⚠️ BOSS APPROACHING! ⚠️</div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+    <div class="pixel-block question-block" style="top:18%;left:15%">?</div>
+    <div class="pixel-block question-block" style="top:18%;left:calc(15% + 44px)">?</div>
+    <div class="pixel-block question-block" style="top:18%;right:18%">?</div>
+    <div class="pixel-block" style="bottom:120px;left:30%"></div>
+    <span class="pipe" style="right:8%">🪴</span>
+    <span class="pipe" style="left:4%">🪴</span>
+    <span class="mario-char">🏃</span>
+    <div class="hero-content">
+      <span class="hero-flag">🎮</span>
+      <h1 class="hero-title">WINDOW QUEST</h1>
+      <p class="hero-sub">SCROLL TO UNLOCK ALL LEVELS!</p>
+      <div class="press-start" onclick="scrollToLevel()">▶ PRESS START</div>
+      <div class="coin-row">🪙 🪙 🪙 🪙 🪙</div>
+    </div>
+    <div class="scroll-hint">▼ SCROLL TO BEGIN ▼</div>
+  </section>
+
+  <div class="ground-strip"></div>
+
+  <!-- LEVEL 1 -->
+  <section id="level-1" class="level-section locked-dim" data-level="1" data-unlock="0">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge">⭐ WORLD 1-1</div>
+    <span class="level-icon">🌿</span>
+    <h2 class="level-title">THE GRASSY PLAINS</h2>
+    <p class="level-desc">The journey begins! Scroll down to explore the world of window events.</p>
+    <div class="star-row">
+      <span class="star earned">⭐</span>
+      <span class="star">⭐</span>
+      <span class="star">⭐</span>
+    </div>
+    <div class="scroll-hint">▼ KEEP GOING ▼</div>
+  </section>
+
+  <!-- LEVEL 2 -->
+  <section id="level-2" class="level-section locked-dim" data-level="2" data-unlock="15">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge">💧 WORLD 1-2</div>
+    <span class="level-icon">🌊</span>
+    <h2 class="level-title">THE WATER CAVES</h2>
+    <p class="level-desc">Watch the HUD update live as you resize the window! Try MOBILE / TABLET / DESKTOP!</p>
+    <div class="star-row">
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+      <span class="star">⭐</span>
+    </div>
+    <div class="scroll-hint">▼ DIVE DEEPER ▼</div>
+  </section>
+
+  <!-- LEVEL 3 -->
+  <section id="level-3" class="level-section locked-dim" data-level="3" data-unlock="30">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge">🔥 WORLD 1-3</div>
+    <span class="level-icon">🌋</span>
+    <h2 class="level-title">THE LAVA FIELDS</h2>
+    <p class="level-desc">The progress bar at the top tracks every scroll. You're filling up the map!</p>
+    <div class="star-row">
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+    </div>
+    <div class="scroll-hint">▼ SURVIVE! ▼</div>
+  </section>
+
+  <!-- LEVEL 4 -->
+  <section id="level-4" class="level-section locked-dim" data-level="4" data-unlock="45">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge">🌙 WORLD 1-4</div>
+    <span class="level-icon">🏰</span>
+    <h2 class="level-title">THE HAUNTED CASTLE</h2>
+    <p class="level-desc">Throttled scroll events keep everything silky smooth — no lag, no jank!</p>
+    <div class="star-row">
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+    </div>
+    <div class="scroll-hint">▼ ALMOST THERE ▼</div>
+  </section>
+
+  <!-- LEVEL 5 -->
+  <section id="level-5" class="level-section locked-dim" data-level="5" data-unlock="58">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge">🌿 WORLD 1-5</div>
+    <span class="level-icon">🦕</span>
+    <h2 class="level-title">THE DINOSAUR SWAMP</h2>
+    <p class="level-desc">You've mastered load, scroll, and resize events! The final boss awaits…</p>
+    <div class="star-row">
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+      <span class="star earned">⭐</span>
+    </div>
+    <div class="scroll-hint">▼ FACE THE BOSS ▼</div>
+  </section>
+
+  <!-- BOSS -->
+  <section id="boss" class="level-section locked-dim" data-level="boss" data-unlock="72">
+    <span class="lock-icon">🔒</span>
+    <div class="level-badge" style="color:#ff5252;border-color:#ff5252">☠️ FINAL BOSS</div>
+    <span class="level-icon">🐉</span>
+    <h2 class="level-title" style="color:#ff5252;text-shadow:3px 3px 0 #7a0000">BOWSER'S KEEP</h2>
+    <p class="level-desc">You made it to the end! All window events have been conquered.</p>
+    <div class="boss-hp"><div class="boss-hp-fill"></div></div>
+    <p style="font-family:'VT323';font-size:1rem;color:#ff9800;letter-spacing:1px">BOSS HP DRAINING…</p>
+    <div class="star-row"><span class="star earned" style="font-size:2rem">🏆</span></div>
+    <p class="victory-msg">🎉 YOU WIN! QUEST COMPLETE! 🎉</p>
+  </section>
+
+  <div class="ground-strip"></div>
+
+  <!-- FOOTER -->
+  <div class="footer-section">
+    <p class="footer-title">THANKS FOR PLAYING!</p>
+    <p class="footer-sub">WINDOW EVENTS: load · scroll · resize</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
